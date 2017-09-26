@@ -28,6 +28,7 @@ public class Customer
 
 If your user sends an invalid first and last name, it will fall on first name, interrupt your code. The user will fix it's first name, and then, boom... last name is wrong... 
 
+### Using Notifications
 What about using notifications? Simply inherit from Notifiable class and..
 
 ```
@@ -48,4 +49,17 @@ public class Customer : Notifiable
     public string FirstName { get; private set; }
     public string LastName { get; private set; }
 }
+```
+
+### Checking and Showing Notifications
+As soon as your class inherited from Notifiable, you'll also have a new way to validate it:
+
+```
+var customer = new Customer("", "");
+
+if (!customer.IsValid)
+    Console.WriteLine("Your data is invalid");
+
+foreach (var item in customer.Notifications)
+    Console.WriteLine(item.Message);
 ```
