@@ -1,1 +1,1 @@
-Welcome to the FluentValidator wiki!
+On this Wiki you'll learn how and why to use FluentValidator
