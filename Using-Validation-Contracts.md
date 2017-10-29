@@ -6,7 +6,7 @@ Instead of checking if two strings are the same, every time you need, why not cr
 ## Validation Contract
 This was our last sample:
 
-```
+```C#
 public class Customer : Notifiable
 {
     public Customer(string firstName, string lastName)
@@ -29,7 +29,7 @@ public class Customer : Notifiable
 If we start a new class, probably we will need to check if some other string is greater than some value.
 Let's use our Validation Contract, and although you can use it inside your class, I prefer to use in a separated class, so we first need to remove Notifiable from our Customer class, since we're gonna create a contract to it, that will have the validations:
 
-```
+```C#
 public class Customer
 {
     public Customer(string firstName, string lastName)
@@ -45,7 +45,7 @@ public class Customer
 
 Now, let's create a new contract:
 
-```
+```C#
 public class CustomerContract : IContract
 {
     public ValidationContract Contract { get; }
@@ -65,7 +65,7 @@ public class CustomerContract : IContract
 ## Checking the Contract
 With your contract created, just instantiate it and pass a Customer to be validated:
 
-```
+```C#
 var customer = new Customer("", "");
 var customerContract = new CustomerContract(customer);
 
