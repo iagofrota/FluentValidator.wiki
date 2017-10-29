@@ -1,7 +1,7 @@
 ## Grouping Notifications
 You can group notifications by passing any Notifiable object to it.
 
-```
+```C#
 static void Main(string[] args)
 {
     var name = new Name("André", "Baltieri");
@@ -13,7 +13,8 @@ static void Main(string[] args)
 ```
 
 Also you can pass as many Notifiable as you want...
-```
+
+```C#
 static void Main(string[] args)
 {
     var name = new Name("André", "Baltieri");
@@ -29,7 +30,7 @@ static void Main(string[] args)
 ## Grouping Notifications on Contracts
 You can group notifications inside your contracts too, using Concat method.
 
-```
+```C#
 public class Invoice : Aggregate
 {
     public int Code { get; private set; }
