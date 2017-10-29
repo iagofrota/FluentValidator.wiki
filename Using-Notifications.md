@@ -6,7 +6,7 @@ Is not a good practice to throw exceptions on your validations, in fact exceptio
 Exceptions has a high cost on processors and your code is interrupted immediately, causing you to fallback to user screen.
 This is a sample we want to avoid:
 
-```
+```C#
 public class Customer
 {
     public Customer(string firstName, string lastName)
@@ -31,7 +31,7 @@ If your user sends an invalid first and last name, it will fall on first name, i
 ### Using Notifications
 What about using notifications? Simply inherit from Notifiable class and..
 
-```
+```C#
 public class Customer : Notifiable
 {
     public Customer(string firstName, string lastName)
@@ -54,7 +54,7 @@ public class Customer : Notifiable
 ### Checking and Showing Notifications
 As soon as your class inherited from Notifiable, you'll also have a new way to validate it:
 
-```
+```C#
 var customer = new Customer("", "");
 
 if (!customer.IsValid)
